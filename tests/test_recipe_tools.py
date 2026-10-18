@@ -5,6 +5,7 @@ import json
 import logging
 import uuid
 from copy import deepcopy
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from mcp.server.fastmcp.exceptions import ToolError
@@ -966,3 +967,11 @@ async def test_add_recipe_note_surfaces_write_failure(invoke, fetcher, monkeypat
     monkeypatch.setattr(fetcher, "patch_recipe", reject)
     with pytest.raises(ToolError, match="HTTP 422"):
         await invoke("add_recipe_note", slug="test-recipe", text="x")
+def test_last_made_default_timestamp_is_utc_with_z_suffix(fetcher):
+    fetcher.responses["PATCH", "/api/recipes/test-recipe/last-made"] = {}
+    fetcher.update_recipe_last_made("test-recipe")
+    timestamp = fetcher.last("PATCH")["json"]["timestamp"]
+    assert timestamp.endswith("Z")
+    parsed = datetime.fromisoformat(timestamp)
+    assert parsed.utcoffset() == timedelta(0)
+    assert abs(datetime.now(UTC) - parsed) < timedelta(minutes=1)
