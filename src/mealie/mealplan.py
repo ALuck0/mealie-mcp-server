@@ -1,3 +1,4 @@
+from .client import path_segment
 import logging
 from typing import Any, Dict, List, Optional
 
@@ -94,6 +95,7 @@ class MealplanMixin:
         entry_id = "" if entry_id is None else str(entry_id).strip()
         if not entry_id:
             raise ValueError("Mealplan entry ID cannot be empty")
+        entry_id = path_segment(entry_id)
         patch = MealPlanUpdate.model_validate(entry_data).model_dump(
             by_alias=True, exclude_unset=True
         )
@@ -129,6 +131,7 @@ class MealplanMixin:
         item_id = "" if item_id is None else str(item_id).strip()
         if not item_id:
             raise ValueError("Mealplan entry ID cannot be empty")
+        item_id = path_segment(item_id)
 
         logger.info({"message": "Deleting mealplan entry"})
         return self._handle_request("DELETE", f"/api/households/mealplans/{item_id}")
