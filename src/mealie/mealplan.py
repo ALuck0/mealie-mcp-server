@@ -92,8 +92,8 @@ class MealplanMixin:
         self, entry_id: int | str, entry_data: Dict[str, Any]
     ) -> Dict[str, Any]:
         """Update an entry while preserving fields required by Mealie's PUT."""
-        entry_id = "" if entry_id is None else str(entry_id).strip()
-        if not entry_id:
+        entry_id = "" if entry_id is None else str(entry_id)
+        if not entry_id.strip():
             raise ValueError("Mealplan entry ID cannot be empty")
         entry_id = path_segment(entry_id)
         patch = MealPlanUpdate.model_validate(entry_data).model_dump(
@@ -128,8 +128,8 @@ class MealplanMixin:
             ValueError: If item_id is empty
             MealieApiError: If the API request fails
         """
-        item_id = "" if item_id is None else str(item_id).strip()
-        if not item_id:
+        item_id = "" if item_id is None else str(item_id)
+        if not item_id.strip():
             raise ValueError("Mealplan entry ID cannot be empty")
         item_id = path_segment(item_id)
 
