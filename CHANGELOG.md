@@ -38,6 +38,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   include it. Previously a step timer was dropped whenever `update_recipe`
   replaced the instruction list; copy `durationSeconds` from `get_recipe` to keep
   existing timers when rewriting steps. Values must be whole seconds of at least 1.
+- `update_tool` and `create_tool` accept `on_hand` to mark kitchen equipment as on
+  hand (or not) for the current household. Mealie stores this as
+  `householdsWithTool`, a list of household **slugs** (IDs are silently dropped);
+  the tools look up the current household's slug once per process, change only
+  that entry, and keep other households' status. Tool reads (`get_tools`,
+  `get_tool`, and the create/update results) add `onHand` for the current
+  household. The `get_tools` description previously called the list household
+  IDs; it now says slugs.
 - `create_recipe` and `update_recipe` accept a `nutrition` argument covering
   Mealie's full key set (calories, macros, cholesterol, sodium, sugars, and the
   fat breakdown). Numbers are converted to the strings Mealie stores. Mealie
